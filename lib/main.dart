@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:cafe_cintanya_disini/app/app.dart';
+import 'package:cafe_cintanya_disini/app/di.dart';
 
-import 'src/ui/app.dart';
-
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  SystemChrome.setEnabledSystemUIOverlays([SystemUiOverlay.bottom]);
-  SystemChrome.setPreferredOrientations([
-    // DeviceOrientation.portraitUp,
-  ]);
-  runApp(MyApp());
+
+  // Inisialisasi dependency injection
+  await initDependencies();
+
+  runApp(const ProviderScope(child: CafeApp()));
 }
